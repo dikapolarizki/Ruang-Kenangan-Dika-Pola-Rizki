@@ -1,0 +1,140 @@
+/* style_detail.css - TEMA PASTEL DETAIL MODERN */
+:root {
+    --bg-soft: #f8fafc;
+    --card-blue: #f0f7ff;
+    --text-main: #334155;
+    --text-sub: #64748b;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-soft);
+    margin: 0;
+    color: var(--text-main);
+}
+
+.nav-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: white;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.logo-text { font-weight: 800; color: var(--text-main); }
+
+.btn-nav-kembali {
+    text-decoration: none;
+    color: var(--text-sub);
+    font-size: 0.75rem;
+    font-weight: 800;
+    border: 2px solid #f1f5f9;
+    padding: 8px 20px;
+    border-radius: 100px;
+    transition: 0.3s;
+}
+
+.btn-nav-kembali:hover { background: var(--text-main); color: white; }
+
+.detail-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Slider Box */
+.slider-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 35px;
+    background: white;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+    border: 8px solid white;
+}
+
+.slides img {
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Tombol Slider */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    padding: 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+.next { right: 15px; }
+.prev { left: 15px; }
+
+/* Wrapper Cerita & Komentar */
+.content-wrapper {
+    background: white;
+    padding: 40px;
+    border-radius: 35px;
+    margin-top: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+}
+
+.detail-tanggal {
+    display: inline-block;
+    background: var(--card-blue);
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--text-sub);
+    margin-bottom: 20px;
+}
+
+h1 { font-size: 2.2rem; margin: 0 0 20px 0; color: #1e293b; }
+
+/* Style Komentar Modern */
+.comment-section { margin-top: 50px; border-top: 2px solid #f1f5f9; padding-top: 30px; }
+
+.comment-form { background: #f8fafc; padding: 25px; border-radius: 25px; margin-bottom: 30px; }
+
+.comment-form input, .comment-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 15px;
+    border: 2px solid white;
+    box-sizing: border-box;
+}
+
+.btn-komentar {
+    background: var(--text-main);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.comment-item {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    border: 1px solid #f1f5f9;
+}
+
+.reply-list { margin-left: 30px; border-left: 3px solid var(--card-blue); padding-left: 15px; margin-top: 10px; }
+
+.btn-reply { background: #f1f5f9; border: none; padding: 5px 15px; border-radius: 100px; font-size: 0.7rem; font-weight: 800; cursor: pointer; color: var(--text-sub); }
+
+.dot { height: 10px; width: 10px; background: #e2e8f0; border-radius: 50%; display: inline-block; margin: 0 5px; cursor: pointer; transition: 0.3s; }

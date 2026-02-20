@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin - Dika Pola</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style_login.css">
+</head>
+<body>
+
+    <div class="login-card">
+        <span class="logo-login">DIKA POLA RIZKI</span>
+        <h2>Selamat Datang</h2>
+        
+        <form id="loginForm">
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Username" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn-login">MASUK KE DASHBOARD</button>
+        </form>
+
+        <a href="publik.html" class="back-link">← Kembali ke Galeri</a>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            // Username & Password tetap sama seperti sebelumnya
+            if (user === 'Dikapola01' && pass === 'Dikapola01!') {
+                localStorage.setItem('isLoggedIn', 'true');
+                window.location.replace("admin.html");
+            } else {
+                alert("Data login salah, Dika!");
+            }
+        });
+    </script>
+</body>
+</html>

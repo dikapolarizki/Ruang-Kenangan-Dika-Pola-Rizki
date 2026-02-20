@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Dika Pola</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style_admin.css">
+    <link rel="stylesheet" href="style_kenangan.css"> 
+    <script>
+        if (localStorage.getItem('isLoggedIn') !== 'true') window.location.replace("login.html");
+    </script>
+</head>
+<body>
+    <nav>
+        <div style="font-weight: 800;">DIKA POLA RIZKI</div>
+        <div style="display: flex; gap: 15px;">
+            <a href="publik.html" style="text-decoration:none; color:var(--text-main); font-size:0.8rem; font-weight:800;">LIHAT PUBLIK</a>
+            <button onclick="localStorage.removeItem('isLoggedIn'); window.location.reload();" style="border:none; background:none; color:#ef4444; font-weight:800; cursor:pointer; font-size:0.8rem;">LOGOUT</button>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Kelola Kenangan</h1>
+        <p>Tambah atau edit momen berharga kamu</p>
+    </header>
+
+    <div class="form-container">
+        <form id="formKenangan">
+            <input type="file" id="inputFoto" accept="image/*" multiple required>
+            <input type="date" id="inputTanggal" required>
+            <input type="text" id="inputJudul" placeholder="Judul Momen" required>
+            <textarea id="inputCerita" placeholder="Tuliskan ceritanya..." rows="4" required></textarea>
+            <button type="submit" class="btn-save">PUBLIKASIKAN MOMEN</button>
+        </form>
+    </div>
+
+    <main class="galeri" id="galeriAdmin"></main>
+
+    <div id="modalEdit" class="modal">
+        <div class="modal-content">
+            <h2 style="margin-top:0">Edit Kenangan</h2>
+            <form id="formEdit">
+                <input type="hidden" id="editId">
+                <input type="date" id="editTanggal" required>
+                <input type="text" id="editJudul" required>
+                <textarea id="editCerita" rows="5" required></textarea>
+                <div style="display:flex; gap:10px;">
+                    <button type="submit" class="btn-save" style="flex:2">SIMPAN</button>
+                    <button type="button" onclick="document.getElementById('modalEdit').style.display='none'" style="flex:1; border:none; border-radius:15px; cursor:pointer; font-weight:800;">BATAL</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
